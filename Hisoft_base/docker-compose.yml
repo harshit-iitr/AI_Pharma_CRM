@@ -1,0 +1,95 @@
+services:
+  db:
+    image: mariadb:10.11
+    container_name: hisoft_db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: helpdesk_lara349
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ../DB/helpdesk_lara349.sql:/sql/helpdesk_lara349.sql:ro
+      - ./docker/db/01-import.sh:/docker-entrypoint-initdb.d/01-import.sh:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./docker/backend
+    container_name: hisoft_backend
+    restart: unless-stopped
+    working_dir: /var/www/html
+    environment:
+      APP_ENV: local
+      APP_URL: http://127.0.0.1:8000
+      FRONTEND_URL: http://localhost:5174
+      PHP_CLI_SERVER_WORKERS: 4
+      DB_CONNECTION: mariadb
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: helpdesk_lara349
+      DB_USERNAME: root
+      DB_PASSWORD: root
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./docker/frontend
+    container_name: hisoft_frontend
+    restart: unless-stopped
+    working_dir: /app
+    command: sh -c "npm install --ignore-scripts && npm run dev -- --host 0.0.0.0 --port 5173"
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    depends_on:
+      - backend
+
+  frontend-erp:
+    build:
+      context: ./docker/frontend
+    container_name: hisoft_frontend_erp
+    restart: unless-stopped
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5174"
+    ports:
+      - "5174:5174"
+    volumes:
+      - ./frontend/erp:/app
+      - frontend_erp_node_modules:/app/node_modules
+    depends_on:
+      - backend
+
+  frontend-pharma:
+    build:
+      context: ./docker/frontend
+    container_name: hisoft_frontend_pharma
+    restart: unless-stopped
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5175"
+    ports:
+      - "5175:5175"
+    volumes:
+      - ./frontend/pharma:/app
+      - frontend_pharma_node_modules:/app/node_modules
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
+  frontend_node_modules:
+  frontend_erp_node_modules:
+  frontend_pharma_node_modules:

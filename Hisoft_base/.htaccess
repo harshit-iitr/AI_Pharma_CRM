@@ -1,0 +1,76 @@
+DirectoryIndex index.html index.php
+Options -Indexes
+
+# Block direct access to sensitive files (.env, .git, SQL dumps, logs, composer/package configs)
+<FilesMatch "(^\.env|^\.git|\.sql$|\.log$|\.bak$|\.swp$|composer\.(json|lock)|package(-lock)?\.json)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Security Headers & Cross-Domain Assets
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-XSS-Protection "1; mode=block"
+
+    <FilesMatch "\.(html)$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </FilesMatch>
+    <FilesMatch "\.(js|css|json|woff2?|ttf|svg|png|jpg|jpeg|webp)$">
+        Header always set Access-Control-Allow-Origin "*"
+        Header always set Access-Control-Allow-Methods "GET, POST, OPTIONS, HEAD"
+        Header always set Access-Control-Allow-Headers "*"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Maintenance Mode: create "maintenance.flag" in document root to enable
+    RewriteCond %{DOCUMENT_ROOT}/maintenance.flag -f
+    RewriteCond %{REQUEST_URI} !maintenance\.html$
+    RewriteRule ^ maintenance.html [R=503,L]
+    ErrorDocument 503 /maintenance.html
+
+    # Handle Authorization Header for Sanctum API
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # 1. Stop if the request is for an existing file, or a directory with its own index.html (e.g. frontend/pharma/dist/)
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME}/index.html -f
+    RewriteRule ^ - [L]
+
+    # 2. Route API, Sanctum, Health Check, and ERP (/erp) requests to Laravel Backend
+    RewriteRule ^(api|sanctum|erp|up)(/.*)?$ backend/public/index.php [L]
+
+    # 3. Serve HIS Frontend static assets from frontend/dist/
+    RewriteCond %{REQUEST_URI} !frontend/dist/
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(assets/.*|favicon\.svg|favicon\.ico|logo\.png|robots\.txt|sitemap\.xml)$ frontend/dist/$1 [L]
+
+    # 3b. SPA fallback for Pharma/CMS portal under frontend/pharma/dist/
+    RewriteCond %{REQUEST_URI} frontend/pharma/dist/
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ frontend/pharma/dist/index.html [L]
+
+    # 3b2. SPA fallback for Exchange portal under frontend/exchange/dist/
+    RewriteCond %{REQUEST_URI} frontend/exchange/dist/
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ frontend/exchange/dist/index.html [L]
+
+    # 3c. Do not rewrite missing JS/CSS/asset files to index.html (prevents MIME type text/html error)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule \.(js|mjs|css|map|json|svg|png|jpg|jpeg|webp|woff2?|ttf|ico)$ - [R=404,L]
+
+    # 4. Route root (/) and HIS SPA routes to frontend/dist/index.html (prevent redirect loop)
+    RewriteCond %{REQUEST_URI} !frontend/dist/index\.html$
+    RewriteRule ^ frontend/dist/index.html [L]
+</IfModule>

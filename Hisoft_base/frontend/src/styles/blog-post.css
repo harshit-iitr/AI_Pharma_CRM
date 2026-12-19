@@ -1,0 +1,93 @@
+/* Blog Post Typography and Layout Styles */
+
+.ms-blog-post-wrapper {
+  background-color: #ffffff;
+  min-height: 100vh;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.ms-share-btn {
+  background: #f1f5f9;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ms-share-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+/* React Markdown Styles for Blog Content */
+.ms-blog-content {
+  color: #1e293b;
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+.ms-blog-content h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 48px;
+  margin-bottom: 24px;
+  line-height: 1.3;
+}
+
+.ms-blog-content h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 32px;
+  margin-bottom: 16px;
+}
+
+.ms-blog-content p {
+  margin-bottom: 24px;
+}
+
+.ms-blog-content blockquote {
+  border-left: 4px solid #3b82f6;
+  background: #f8fafc;
+  padding: 24px 32px;
+  margin: 40px 0;
+  border-radius: 0 12px 12px 0;
+  font-size: 1.25rem;
+  font-style: italic;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.ms-blog-content ul, .ms-blog-content ol {
+  margin-bottom: 24px;
+  padding-left: 24px;
+}
+
+.ms-blog-content li {
+  margin-bottom: 12px;
+}
+
+.ms-blog-content a {
+  color: #2563eb;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-bottom 0.2s;
+}
+
+.ms-blog-content a:hover {
+  border-bottom-color: #2563eb;
+}
+
+.ms-blog-content img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin: 32px 0;
+}

@@ -1,0 +1,41 @@
+# Environment & Secrets
+.env
+.env.*
+*.env
+!.env.example
+!.env.server.example
+*.pem
+*.key
+storage/*.key
+
+# Dependencies & Build Artifacts
+node_modules/
+vendor/
+dist/
+build/
+public/hot
+public/storage
+.phpunit.result.cache
+
+# Archives & Large Binaries
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Logs & Runtime Caches
+*.log
+storage/logs/*
+!storage/logs/.gitkeep
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+bootstrap/cache/*.php
+!bootstrap/cache/.gitignore
+
+# Local Tooling & OS Files
+.impeccable/config.local.json
+.impeccable/mocks/
+.impeccable/screenshots/
+.DS_Store
+Thumbs.db

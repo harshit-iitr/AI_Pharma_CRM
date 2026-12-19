@@ -1,0 +1,18 @@
+{
+  "short_name": "HiSoft Sharing",
+  "name": "Unified Sharing Marketplace - Train Seat Exchange & Accommodations",
+  "description": "India's premier travel-tech and accommodation sharing platform. Connect for voluntary train seat exchange and verified room sharing.",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "192x192 512x512"
+    }
+  ],
+  "start_url": "./",
+  "background_color": "#F5F8FC",
+  "theme_color": "#0284c7",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "scope": "./"
+}

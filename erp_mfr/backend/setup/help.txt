@@ -1,0 +1,4 @@
+1.	Install Xampp
+2.	Install composer 
+3.	Install nodejs 
+4.	set path

@@ -1,0 +1,912 @@
+/* ============================================================
+   MICROSOFT DYNAMICS 365 EXACT HEADER & WIDGET STYLES
+   ============================================================ */
+
+/* ── Announcement Bar ── */
+.d365-announce {
+  position: relative;
+  background: #2b3a54;
+  border-bottom: none;
+  padding: 8px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  overflow: hidden;
+}
+
+.d365-announce-text {
+  font-size: 0.85rem;
+  color: #ffffff;
+  text-align: center;
+}
+
+.d365-announce-link {
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.d365-announce-link:hover {
+  text-decoration: underline;
+}
+
+.d365-announce-close {
+  position: absolute;
+  right: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #ffffff;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: color 0.15s, background 0.15s;
+}
+
+.d365-announce-close:hover {
+  color: #e5e7eb;
+  background: rgba(255,255,255,0.1);
+}
+
+/* ── Main Header ── */
+.d365-header {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  transition: box-shadow 0.2s ease, background 0.3s;
+  width: 100%;
+}
+
+.d365-header--shadow {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.d365-header-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+/* ── App Launcher (4-dots / Waffle button) ── */
+.d365-app-launcher {
+  display: none !important; /* Strictly hidden on Laptop / PC Desktop */
+}
+
+@media (max-width: 992px) {
+  .d365-app-launcher {
+    display: flex !important; /* Visible on Tablet and Mobile */
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    margin-right: 4px;
+    border-radius: 6px;
+    color: #475569;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+
+  .d365-app-launcher:hover,
+  .d365-app-launcher:active {
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+}
+
+/* ── Logo Block — Microsoft | Dynamics 365 style ── */
+.d365-logo-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+  text-decoration: none;
+  margin-right: 24px;
+}
+
+.d365-logo-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.d365-company-title {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  line-height: 1;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.his-brand-hyper {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #111928;
+  letter-spacing: 0.03em;
+}
+
+.his-brand-info {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1a56db;
+  letter-spacing: 0.01em;
+  margin-left: 3px;
+}
+
+.his-brand-soft {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #111928;
+  letter-spacing: 0.03em;
+  margin-left: 3px;
+}
+
+.d365-logo-sep {
+  width: 1px;
+  height: 20px;
+  background: #737373;
+  margin: 0 12px;
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+
+.d365-product-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111928;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ── Navigation Items ── */
+.d365-nav {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  height: 100%;
+  flex: 1;
+}
+
+.d365-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.d365-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px;
+  height: 56px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #0f172a;
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+  user-select: none;
+  letter-spacing: -0.01em;
+}
+
+.d365-nav-link:hover,
+.d365-nav-item--open .d365-nav-link {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+}
+
+.d365-nav-chevron {
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+  opacity: 0.75;
+}
+
+.d365-nav-item--open .d365-nav-chevron {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+/* ── Dropdown Mega Menu ── */
+.d365-dropdown {
+  position: absolute;
+  top: calc(100% + 1px);
+  left: 0;
+  z-index: 10000;
+  padding-top: 2px;
+}
+
+.d365-dropdown-inner {
+  display: grid;
+  gap: 0;
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  max-height: calc(85vh - 70px);
+  min-width: 280px;
+}
+
+.d365-dropdown-col {
+  padding: 12px 14px;
+  border-right: 1px solid var(--border-color);
+  min-width: 200px;
+  max-height: calc(85vh - 85px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(37, 99, 235, 0.25) transparent;
+}
+
+.d365-dropdown-col::-webkit-scrollbar,
+.d365-dropdown-inner::-webkit-scrollbar {
+  width: 4px;
+}
+
+.d365-dropdown-col::-webkit-scrollbar-track,
+.d365-dropdown-inner::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.d365-dropdown-col::-webkit-scrollbar-thumb,
+.d365-dropdown-inner::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.25);
+  border-radius: 4px;
+}
+
+.d365-dropdown-col::-webkit-scrollbar-thumb:hover,
+.d365-dropdown-inner::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 99, 235, 0.5);
+}
+
+.d365-dropdown-col:last-child {
+  border-right: none;
+}
+
+.d365-dropdown-col-title {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #2563eb;
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 2;
+}
+
+.d365-dropdown-link {
+  padding: 7px 10px;
+  margin-left: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  margin-bottom: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  display: block;
+}
+
+.d365-dropdown-link:hover {
+  background: var(--surface-alt);
+  border-color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+}
+
+.d365-dropdown-link-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  transition: color 0.12s;
+  line-height: 1.25;
+}
+
+.d365-dropdown-link:hover .d365-dropdown-link-label {
+  color: var(--primary);
+}
+
+.d365-dropdown-link-desc {
+  font-size: 0.72rem;
+  color: var(--text-medium);
+  margin-top: 2px;
+  line-height: 1.25;
+}
+
+/* ── Right-side Actions ── */
+.d365-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.d365-header-brand-title {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: 0.2px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.d365-product-title {
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+}
+
+.d365-product-title:hover {
+  opacity: 0.8;
+}
+
+.d365-action-contact {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.d365-action-contact:hover {
+  color: #2563eb;
+}
+
+.d365-action-link {
+  background: none;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-dark);
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: color 0.15s;
+  white-space: nowrap;
+}
+
+.d365-action-link:hover {
+  color: #000000;
+  text-decoration: underline;
+}
+
+/* Solid Black Button — "Try for free" */
+.d365-action-demo {
+  background: #1d4ed8;
+  color: #ffffff;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.d365-action-demo:hover {
+  background: #1e40af;
+}
+
+/* White Bordered Button — "Sign in" */
+.d365-action-signin {
+  background: #ffffff;
+  color: #1d4ed8;
+  border: 1px solid #cbd5e1;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.d365-action-signin:hover {
+  background: #f1f5f9;
+}
+
+/* ── Hamburger ── */
+.d365-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-left: 6px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  transition: all 0.15s;
+}
+
+.d365-hamburger:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.d365-hamburger span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: #0f172a;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+/* ── Responsive Rules for Tablet & Mobile ── */
+@media (max-width: 1200px) {
+  .d365-nav { display: none !important; }
+  .d365-hamburger { display: flex !important; }
+  .d365-action-demo,
+  .d365-action-signin {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .d365-header-inner {
+    padding: 0 12px;
+    height: 56px;
+  }
+  .d365-logo-block {
+    gap: 8px;
+    margin-right: 0;
+  }
+  .d365-logo-sep,
+  .d365-product-title {
+    display: none !important;
+  }
+  .d365-header-actions {
+    gap: 8px;
+    margin-left: auto;
+  }
+  .d365-action-contact span {
+    display: none;
+  }
+  .d365-action-contact {
+    padding: 8px;
+    border-radius: 8px;
+    background: rgba(37, 99, 235, 0.08);
+  }
+}
+
+@media (max-width: 420px) {
+  .d365-header-brand-title {
+    font-size: 1.05rem;
+  }
+}
+
+/* ── Mobile Drawer ── */
+.d365-mobile-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 10500;
+}
+
+.d365-mobile-drawer {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: 300px;
+  max-width: 88vw;
+  background: white;
+  z-index: 10600;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+}
+
+.d365-mobile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.d365-mobile-close {
+  background: #f3f4f6;
+  border: none;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #374151;
+}
+
+.d365-mobile-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.d365-mobile-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111928;
+  cursor: pointer;
+  border-bottom: 1px solid #f3f4f6;
+  transition: background 0.12s;
+}
+
+.d365-mobile-link:hover { background: #f9fafb; }
+
+.d365-mobile-chevron {
+  font-size: 0.8rem;
+  transition: transform 0.15s;
+}
+
+.d365-mobile-chevron.open { transform: rotate(180deg); }
+
+.d365-mobile-submenu {
+  overflow: hidden;
+  background: #f9fafb;
+}
+
+.d365-mobile-sublink {
+  padding: 10px 28px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.d365-mobile-sublink:hover { color: #1a56db; }
+
+.d365-mobile-footer {
+  padding: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* ============================================================
+   FEEDBACK TAB — Fixed bottom-left (Clean separation from AI assistant)
+   ============================================================ */
+.d365-feedback-tab {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  right: auto;
+  z-index: 9999;
+  background: #1e293b; /* Sleek dark slate */
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  padding: 10px 18px;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  font-family: 'Inter', sans-serif;
+}
+
+.d365-feedback-tab:hover {
+  background: #0f172a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.d365-feedback-tab span {
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+/* Feedback panel popup */
+.d365-feedback-panel {
+  position: fixed;
+  bottom: 80px;
+  left: 24px;
+  right: auto;
+  z-index: 10000;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.18);
+  width: 320px;
+  overflow: hidden;
+}
+
+.d365-feedback-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f3f4f6;
+  background: #f9fafb;
+}
+
+.d365-feedback-header h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #111928;
+}
+
+.d365-feedback-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9ca3af;
+  font-size: 1rem;
+  padding: 2px;
+  transition: color 0.15s;
+}
+
+.d365-feedback-close:hover { color: #374151; }
+
+.d365-feedback-form {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.d365-feedback-q {
+  font-size: 0.875rem;
+  color: #374151;
+  margin: 0;
+}
+
+.d365-feedback-stars {
+  display: flex;
+  gap: 6px;
+}
+
+.d365-star {
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  color: #d1d5db;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.12s, transform 0.12s;
+}
+
+.d365-star:hover, .d365-star--active {
+  color: #f59e0b;
+  transform: scale(1.15);
+}
+
+.d365-feedback-textarea {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+  transition: border-color 0.15s;
+  box-sizing: border-box;
+}
+
+.d365-feedback-textarea:focus { border-color: #1a56db; }
+
+.d365-feedback-submit {
+  background: #111928;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  width: 100%;
+}
+
+.d365-feedback-submit:hover:not(:disabled) { background: #1a56db; }
+
+.d365-feedback-submit:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.d365-feedback-thanks {
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.d365-feedback-thanks-icon {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: #def7ec;
+  color: #057a55;
+  font-size: 1.5rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.d365-feedback-thanks p {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #111928;
+  margin: 0;
+}
+
+/* ============================================================
+   FLOATING CONTACT BUTTONS — Right side (like D365)
+   ============================================================ */
+.d365-floating-btns {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.d365-floating-btn-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.d365-floating-btn {
+  width: 44px;
+  height: 44px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #374151;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  box-shadow: -2px 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+.d365-floating-btn:hover {
+  background: #111928;
+  color: white;
+  box-shadow: -4px 4px 20px rgba(0, 0, 0, 0.18);
+}
+
+/* Tooltip popups */
+.d365-floating-tooltip {
+  position: absolute;
+  right: 52px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14);
+  padding: 16px;
+  width: 240px;
+  z-index: 1000;
+}
+
+.d365-tooltip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.d365-tooltip-header span {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #111928;
+}
+
+.d365-tooltip-header button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9ca3af;
+  font-size: 0.9rem;
+  padding: 2px;
+}
+
+.d365-floating-tooltip p {
+  font-size: 0.82rem;
+  color: #6b7280;
+  line-height: 1.5;
+  margin: 0 0 12px 0;
+}
+
+.d365-tooltip-btn {
+  display: block;
+  background: #111928;
+  color: white;
+  text-decoration: none;
+  padding: 9px 14px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+  transition: background 0.15s;
+  cursor: pointer;
+}
+
+.d365-tooltip-btn:hover { background: #1a56db; }
+
+/* Mobile — hide floating buttons on small screens */
+@media (max-width: 480px) {
+  .d365-floating-btns { display: none; }
+  .d365-feedback-tab { display: none; }
+}
+
+/* ── Footer Responsive Grid ── */
+.his-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 48px;
+}
+
+@media (max-width: 1024px) {
+  .his-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .his-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+

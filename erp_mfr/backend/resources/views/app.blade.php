@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title inertia>{{ config('app.name', 'Laravel') }}</title>
+
+        <!-- Favicon -->
+        <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+        <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+
+        <!-- Scripts -->
+        @routes
+        @viteReactRefresh
+        @vite(['src/app.jsx', "src/Pages/{$page['component']}.jsx"])
+        @inertiaHead
+
+        <!-- Ziggy base URL fix: uses actual request URL, not just APP_URL config -->
+        <script>
+            if (typeof Ziggy !== 'undefined') {
+                Ziggy.url = '{{ url('/') }}';
+            }
+        </script>
+    </head>
+    <body class="font-sans antialiased">
+        @inertia
+    </body>
+</html>

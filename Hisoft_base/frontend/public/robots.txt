@@ -1,0 +1,16 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+Disallow: /app/
+Disallow: /api/
+Disallow: /login
+Disallow: /signup
+Disallow: /reset-password
+Disallow: /onboarding
+
+# Crawl-delay for polite indexing
+Crawl-delay: 1
+
+# Host & Sitemap
+Host: https://hyperinfosoft.com
+Sitemap: https://hyperinfosoft.com/sitemap.xml

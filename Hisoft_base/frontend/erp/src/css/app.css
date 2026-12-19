@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================
+   SMOOTH THEME TRANSITIONS
+   ===================================================== */
+html,
+body,
+main,
+aside,
+header,
+nav,
+section,
+div {
+    transition: background-color 0.25s ease, border-color 0.2s ease;
+}
+
+p, span, h1, h2, h3, h4, h5, h6, a, td, th, label {
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+/* =====================================================
+   LIGHT MODE — when html does NOT have .dark class
+   ===================================================== */
+
+html:not(.dark) {
+    color-scheme: light;
+}
+
+/* --- Page & Main Backgrounds --- */
+html:not(.dark) .bg-gray-900 {
+    background-color: #f1f5f9;
+}
+
+html:not(.dark) .bg-gray-950 {
+    background-color: #ffffff;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.06);
+}
+
+html:not(.dark) .bg-gray-800 {
+    background-color: #ffffff;
+}
+
+html:not(.dark) .bg-gray-800\/50 {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+html:not(.dark) .bg-gray-800\/30 {
+    background-color: rgba(255, 255, 255, 0.8) !important;
+}
+
+html:not(.dark) .bg-gray-700\/50 {
+    background-color: rgba(226, 232, 240, 0.6) !important;
+}
+
+/* Sticky header with backdrop blur */
+html:not(.dark) .bg-gray-900\/80 {
+    background-color: rgba(241, 245, 249, 0.88) !important;
+}
+
+/* --- Text Colors --- */
+html:not(.dark) .text-white {
+    color: #0f172a;
+}
+
+html:not(.dark) .text-gray-100 {
+    color: #1e293b;
+}
+
+html:not(.dark) .text-gray-200 {
+    color: #334155;
+}
+
+html:not(.dark) .text-gray-300 {
+    color: #475569;
+}
+
+html:not(.dark) .text-gray-400 {
+    color: #64748b;
+}
+
+html:not(.dark) .text-gray-500 {
+    color: #94a3b8;
+}
+
+html:not(.dark) .text-gray-600 {
+    color: #94a3b8;
+}
+
+/* Keep gradient text (brand names) intact */
+html:not(.dark) .bg-clip-text.text-transparent {
+    color: transparent !important;
+}
+
+/* Keep white text inside gradient buttons */
+html:not(.dark) .bg-gradient-to-r .text-white,
+html:not(.dark) [class*="from-indigo"] .text-white,
+html:not(.dark) [class*="from-emerald"] .text-white,
+html:not(.dark) [class*="from-red"] .text-white {
+    color: #ffffff;
+}
+
+/* --- Borders --- */
+html:not(.dark) .border-gray-800,
+html:not(.dark) .border-gray-800\/50 {
+    border-color: rgba(226, 232, 240, 0.8) !important;
+}
+
+html:not(.dark) .border-gray-700,
+html:not(.dark) .border-gray-700\/50 {
+    border-color: rgba(203, 213, 225, 0.6) !important;
+}
+
+/* --- Hover States (escaped slash in Tailwind class names) --- */
+html:not(.dark) .hover\:bg-white\/5:hover {
+    background-color: rgba(15, 23, 42, 0.05) !important;
+}
+
+html:not(.dark) .hover\:bg-gray-700\/50:hover {
+    background-color: rgba(203, 213, 225, 0.4) !important;
+}
+
+html:not(.dark) .hover\:text-gray-200:hover {
+    color: #1e293b !important;
+}
+
+html:not(.dark) .hover\:text-gray-300:hover {
+    color: #334155 !important;
+}
+
+html:not(.dark) .hover\:border-gray-600\/50:hover {
+    border-color: rgba(148, 163, 184, 0.5) !important;
+}
+
+/* --- Form Inputs & Selects --- */
+html:not(.dark) input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']),
+html:not(.dark) select,
+html:not(.dark) textarea {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #e2e8f0 !important;
+}
+
+html:not(.dark) input::placeholder,
+html:not(.dark) textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+html:not(.dark) input:focus,
+html:not(.dark) select:focus,
+html:not(.dark) textarea:focus {
+    border-color: #6366f1 !important;
+    outline-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12) !important;
+}
+
+/* --- Tables (DataTable) --- */
+html:not(.dark) thead th {
+    background-color: #f8fafc !important;
+    color: #64748b !important;
+    border-color: #e2e8f0 !important;
+}
+
+html:not(.dark) tbody td {
+    border-color: #f1f5f9 !important;
+    color: #334155;
+}
+
+html:not(.dark) tbody tr:hover td {
+    background-color: rgba(241, 245, 249, 0.7) !important;
+}
+
+/* --- Backdrop blur header in light mode --- */
+html:not(.dark) .backdrop-blur-xl {
+    backdrop-filter: blur(20px) !important;
+}
+
+/* --- Scrollbar (light) --- */
+html:not(.dark) ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+html:not(.dark) ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+html:not(.dark) ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 999px;
+}
+
+html:not(.dark) ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* --- Dark Scrollbar (keep existing dark scrollbar nice) --- */
+html.dark ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+html.dark ::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+    background: #374151;
+    border-radius: 999px;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+    background: #4b5563;
+}

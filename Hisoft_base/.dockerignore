@@ -1,0 +1,5 @@
+*.zip
+.git
+node_modules
+backend/vendor
+backend/storage/logs/*

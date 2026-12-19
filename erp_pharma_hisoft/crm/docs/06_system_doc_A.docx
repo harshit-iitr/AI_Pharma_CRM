@@ -1,0 +1,202 @@
+Ran command: Directory listing (`Get-ChildItem -Path . -Force`)
+Ran command: Project structure check (`Get-ChildItem -Path . -Recurse -Depth 2`)
+Viewed USER_GUIDE.md:1-100
+Ran command: Check agentic-ai-cms directory (`Get-ChildItem -Path cms_project\agentic-ai-cms -Recurse -Depth 2`)
+Ran command: Check agentic-ai-cms backend (`Get-ChildItem -Path cms_project\agentic-ai-cms\backend`)
+Ran command: List backend models (`Get-ChildItem -Path cms_project\backend\app\Models`)
+Ran command: Git status check (`git status`)
+Ran command: Check git dirs (`Get-ChildItem -Path . -Filter ".git" -Hidden -Recurse -Depth 2`)
+Viewed api.php:1-150
+Viewed api.php:151-344
+Ran command: Check docs folder (`Get-ChildItem -Path docs`)
+Ran command: Inspect docx content (`python -c "import docx; doc = docx.Document('docs/01_Product_Proposal.docx'); print('\n'.join([p.text for p in doc.paragraphs if p.text.strip()][:30]))"`)
+Ran command: Flow Design docx (`python -c "import docx; doc = docx.Document('docs/02_Platform_Flow_Design.docx'); print('\n'.join([p.text for p in doc.paragraphs if p.text.strip()][:30]))"`)
+Ran command: Backlog docx (`python -c "import docx; doc = docx.Document('docs/03_Appendix_A_Story_Backlog.docx'); print('\n'.join([p.text for p in doc.paragraphs if p.text.strip()][:30]))"`)
+Ran command: List frontend src (`Get-ChildItem -Path cms_project\frontend\src -Recurse`)
+Viewed .env:1-40
+Viewed test_db.php:1-13
+Ran command: Run test_db.php (`php test_db.php`)
+Viewed App.jsx:1-120
+Viewed App.jsx:121-212
+Viewed Sidebar.jsx:60-130
+Ran command: List Pharma controllers (`Get-ChildItem -Path cms_project\backend\app\Http\Controllers -Filter "*Pharma*"`)
+Ran command: List controllers (`Get-ChildItem -Path cms_project\backend\app\Http\Controllers`)
+Viewed PharmaController.php:1-60
+Viewed DcrController.php:1-60
+Ran command: List migrations (`Get-ChildItem -Path cms_project\backend\database\migrations`)
+Viewed Setting.php:1-11
+Ran command: Query PharmaDoctor records (`php -r "require 'vendor/autoload.php'; \$app = require_once 'bootstrap/app.php'; \$kernel = \$app->make(Illuminate\Contracts\Console\Kernel::class); \$kernel->bootstrap(); echo json_encode(App\Models\PharmaDoctor::with('speciality')->get()->toArray(), JSON_PRETTY_PRINT);"`)
+Ran command: Check pharma counts (`php artisan tinker --execute="echo App\Models\PharmaDoctor::count() . ' doctors, ' . App\Models\PharmaProduct::count() . ' products, ' . App\Models\PharmaChemist::count() . ' chemists';"`)
+Ran command: Dump doctor and product names (`php artisan tinker --execute="dump(App\Models\PharmaDoctor::pluck('name', 'id')->toArray()); dump(App\Models\PharmaProduct::pluck('brand_name', 'id')->toArray());"`)
+Created 2026_10_18_000006_create_pharma_agent_prompts_table.php
+Ran command: Run php artisan migrate (`php artisan migrate`)
+Ran command: Check migration status (`php artisan migrate:status`)
+Ran command: Run specific migration (`php artisan migrate --path=database/migrations/2026_10_18_000006_create_pharma_agent_prompts_table.php`)
+Created PharmaPrompt.php
+Created PharmaAgentMessage.php
+Created PharmaPromptsSeeder.php
+Ran command: Run PharmaPromptsSeeder (`php artisan db:seed --class="Database\Seeders\PharmaPromptsSeeder"`)
+Ran command: Verify prompts count (`php artisan tinker --execute="echo App\Models\PharmaPrompt::count() . ' prompts seeded!';"`)
+Ran command: Check Services folder (`Test-Path cms_project\backend\app\Services`)
+Created PharmaAgentService.php
+Created PharmaAgentController.php
+Viewed api.php:325-344
+Viewed api.php:25-35
+Edited api.php
+Viewed api.php:338-345
+Edited api.php
+Ran command: Run route:list for pharma/agent (`php artisan route:list --path=pharma/agent`)
+Ran command: Test agent chat execution (`php artisan tinker --execute="\$svc = app(App\Services\PharmaAgentService::class); \$res = \$svc->handleChat('Met Dr. Arun Sharma today and detailed Cardio-50, gave 2 sample strips. Visited Apollo Pharmacy.', 'test_session', 1, 1); echo 'Agent replied: ' . substr(\$res['message'], 0, 150) . '... Action: ' . \$res['action_type'];"`)
+Created test_agent.php
+Ran command: Run test_agent.php (`php test_agent.php`)
+Viewed PharmaChemist.php:1-19
+Viewed PharmaDoctor.php:1-21
+Viewed PharmaProduct.php:1-18
+Viewed PharmaAgentService.php:210-240
+Viewed PharmaAgentService.php:195-215
+Edited PharmaAgentService.php
+Viewed PharmaAgentService.php:430-455
+Viewed PharmaAgentService.php:456-485
+Edited PharmaAgentService.php
+Ran command: Test agent execution (`php test_agent.php`)
+Viewed 2026_05_14_000001_create_settings_table.php:1-30
+Ran command: Run settings migration (`php artisan migrate --path=database/migrations/2026_05_14_000001_create_settings_table.php`)
+Ran command: Run test_agent.php (`php test_agent.php`)
+Edited test_agent.php
+Ran command: Run test_agent.php detailing pitch (`php test_agent.php`)
+Ran command: Remove temporary file (`Remove-Item test_agent.php`)
+Viewed Sidebar.jsx:1-45
+Viewed package.json:1-45
+Created PromptFillerModal.jsx
+Created PharmaAgentPage.jsx
+Created PharmaAgentDrawer.jsx
+Viewed Sidebar.jsx:90-105
+Viewed Sidebar.jsx:250-300
+Viewed Sidebar.jsx:330-390
+Viewed Sidebar.jsx:160-220
+Viewed Sidebar.jsx:1-15
+Edited Sidebar.jsx
+Viewed Sidebar.jsx:90-105
+Edited Sidebar.jsx
+Viewed Sidebar.jsx:190-220
+Edited Sidebar.jsx
+Viewed App.jsx:30-45
+Viewed App.jsx:170-185
+Viewed App.jsx:195-212
+Edited App.jsx
+Viewed App.jsx:174-205
+Edited App.jsx
+Viewed App.jsx:195-216
+Edited App.jsx
+Viewed PharmaDashboard.jsx:1-75
+Viewed PharmaDashboard.jsx:240-300
+Viewed PharmaDashboard.jsx:580-640
+Viewed PharmaDashboard.jsx:641-720
+Viewed PharmaDashboard.jsx:721-780
+Viewed PharmaDashboard.jsx:1-10
+Edited PharmaDashboard.jsx
+Viewed PharmaDashboard.jsx:745-780
+Viewed PharmaDashboard.jsx:785-800
+Edited PharmaDashboard.jsx
+Ran command: Run npm run build (`npm run build`)
+
+I have launched the frontend build (`npm run build`) to test all new components, routes, and UI integrations. I will check the build results as soon as it completes.
+
+Checked task Run npm run build
+Created test_api_endpoints.php
+Ran command: Run test_api_endpoints.php (`php test_api_endpoints.php`)
+Ran command: Remove test_api_endpoints.php (`Remove-Item test_api_endpoints.php`)
+Viewed USER_GUIDE.md:100-139
+Edited USER_GUIDE.md
+Viewed HomePage.jsx:50-110
+Viewed HomePage.jsx:240-300
+Viewed HomePage.jsx:370-420
+Viewed HomePage.jsx:421-460
+Viewed HomePage.jsx:461-490
+Viewed HomePage.jsx:1-25
+Viewed HomePage.jsx:26-40
+Edited HomePage.jsx
+Viewed HomePage.jsx:470-480
+Edited HomePage.jsx
+Ran command: Run final npm run build (`npm run build`)
+
+### 🚀 Project Transformed to **Pharma-Agent CRM** (AI-Agent LLM Enabled with Prompts Help Library)
+
+This project has been transformed into **Pharma-Agent CRM** with autonomous LLM capabilities, natural language prompt execution, voice-to-DCR synthesis, doctor detailing pitch generation, TVA target diagnostics, and an **18+ production-ready Pharma Prompts Help Library**.
+
+---
+
+### 🌟 Key Capabilities Added
+
+#### 1. 🤖 AI-Agent LLM Enabled Field Copilot (`/pharma/agent`)
+- **Natural Language Field Input**: Accepts free-form text or simulated voice notes directly from Medical Representatives (MRs) or managers.
+- **Context-Aware CRM Grounding**: Automatically feeds live CRM database context (active doctors, registered brands, chemist stockists, territory hierarchies, and assigned sales targets) into the AI engine.
+- **Dual Engine Architecture**:
+  - **PharmaBrain Local Domain Engine (Default)**: Runs offline immediately with zero API keys required; performs domain parsing, MoA pitch formulation, TVA shortfall calculations, and doctor profiling out of the box.
+  - **Cloud LLM Support**: Instant toggle to Google Gemini (`gemini-1.5-flash`, `gemini-1.5-pro`) or OpenAI (`gpt-4o-mini`, `gpt-4o`) via the built-in **AI Settings** modal.
+- **Interactive Action Badges**:
+  - **"Apply to Today's DCR"**: 1-click button on parsed DCR responses that automatically creates and saves a draft entry in the CRM database (`POST /api/pharma/agent/apply-action`).
+  - **"Copy Pitch Script"**: 1-click copy of formatted scientific detailing speeches.
+
+---
+
+#### 2. 📚 Pharma Prompts Help Library & Cheatsheet (`/pharma/prompts`)
+Built directly into the right-hand panel of the AI Agent Console and accessible across the CRM:
+- **18+ Pre-seeded Production Prompts** across 7 dedicated categories:
+  1. 🩺 **Doctor Detailing & Objection Handling**: 90-second clinical evidence pitches, Mode of Action (MoA) explanations, handling doctor price objections against generics, pediatric suspension compliance.
+  2. 📋 **Voice & DCR Parsing**: Translating field notes and speech into structured doctor/chemist visits with samples given, POB values, and follow-up dates.
+  3. 🗺️ **Tour Planning & Beat Route**: 5-day beat route optimization balancing Category A core doctors with linked stockists to minimize transit zig-zag.
+  4. 🎯 **TVA & Sales Targets**: Shortfall diagnostics, remaining billing days run-rate calculation, and high-impact liquidation tactics.
+  5. 💊 **Chemist RCPA & Competitor Intel**: Countering retailer scheme substitutions (10+2 schemes) and prescription flip strategies.
+  6. 👥 **ASM/RM Field Coaching**: Constructive joint-work feedback notes and quarterly business review (QBR) agendas.
+  7. 🔍 **CRM Data Insights & Audits**: Pinpointing unvisited Category A doctors and 360-degree physician profiling.
+- **Interactive Variable Filler Modal (`PromptFillerModal`)**:
+  - When selecting a prompt with placeholders (e.g. `{{doctor_name}}`, `{{product}}`, `{{territory_name}}`), a modal opens with dropdown selectors populated directly from the CRM database.
+- **Custom Prompts & Favorites**:
+  - Star favorite prompts for quick access.
+  - Click **"+ Add Prompt"** to save custom team prompts to the database.
+
+---
+
+#### 3. 🌐 Global Floating AI Copilot Widget
+- A floating pill button (**`✨ Pharma AI Copilot`**) appears at the bottom-right of every pharma page ([`PharmaDashboard`](file:///d:/sw/erp_pharma_hisoft/crm/cms_project/frontend/src/pages/PharmaDashboard.jsx), [`DcrPage`](file:///d:/sw/erp_pharma_hisoft/crm/cms_project/frontend/src/pages/DcrPage.jsx), [`TourPlanPage`](file:///d:/sw/erp_pharma_hisoft/crm/cms_project/frontend/src/pages/TourPlanPage.jsx), [`TargetsPage`](file:///d:/sw/erp_pharma_hisoft/crm/cms_project/frontend/src/pages/TargetsPage.jsx), [`PharmaMasters`](file:///d:/sw/erp_pharma_hisoft/crm/cms_project/frontend/src/pages/PharmaMasters.jsx)).
+- Allows representatives to ask quick questions or parse voice notes without navigating away from their current page.
+
+---
+
+### 📁 Files Created & Modified
+
+| File | Type | Description |
+|---|---|---|
+| [`PharmaAgentService.php`](file:///d:/sw/erp_pharma_hisoft/crm/cms_project/backend/app/Services/PharmaAgentService.php) | Backend Service | Handles LLM API (Gemini/OpenAI), context grounding, local domain fallback, DCR parsing, and pitch generation. |
+| [`PharmaAgentController.php`](file:///d:/sw/erp_pharma_hisoft/crm/cms_project/backend/app/Http/Controllers/PharmaAgentController.php) | Backend Controller | Endpoints for `/api/pharma/agent/*` (chat, prompts catalog, DCR parsing, config, action execution). |
+| [`PharmaPrompt.php`](file:///d:/sw/erp_pharma_hisoft/crm/cms_project/backend/app/Models/PharmaPrompt.php) | Backend Model | Eloquent model for prompts library with categories, roles, and JSON variables. |
+| [`PharmaAgentMessage.php`](file:///d:/sw/erp_pharma_hisoft/crm/cms_project/backend/app/Models/PharmaAgentMessage.php) | Backend Model | Persistent conversation history model. |
+| [`create_pharma_agent_prompts_table.php`](file:///d:/sw/erp_pharma_hisoft/crm/cms_project/backend/database/migrations/2026_10_18_000006_create_pharma_agent_prompts_table.php) | Migration | Database migration applied to SQL Server `synchem`. |
+| [`PharmaPromptsSeeder.php`](file:///d:/sw/erp_pharma_hisoft/crm/cms_project/backend/database/seeders/PharmaPromptsSeeder.php) | Seeder | Database seeder for 18 production pharma prompt templates. |
+| [`api.php`](file:///d:/sw/erp_pharma_hisoft/crm/cms_project/backend/routes/api.php) | Backend Routes | Registered 14 new Pharma Agent API routes. |
+| [`PharmaAgentPage.jsx`](file:///d:/sw/erp_pharma_hisoft/crm/cms_project/frontend/src/pages/PharmaAgentPage.jsx) | Frontend Page | Full command hub: chat console + prompts library split view + voice simulation + LLM settings modal. |
+| [`PromptFillerModal.jsx`](file:///d:/sw/erp_pharma_hisoft/crm/cms_project/frontend/src/components/PromptFillerModal.jsx) | Frontend Component | Parameter substitution modal with live Doctor/Product/Chemist dropdowns. |
+| [`PharmaAgentDrawer.jsx`](file:///d:/sw/erp_pharma_hisoft/crm/cms_project/frontend/src/components/PharmaAgentDrawer.jsx) | Frontend Component | Global floating slide-over AI copilot on all CRM pages. |
+| [`Sidebar.jsx`](file:///d:/sw/erp_pharma_hisoft/crm/cms_project/frontend/src/components/Sidebar.jsx) | Navigation | Added **Pharma AI Agent** with glowing `AI` badge under `Pharma Force`. |
+| [`App.jsx`](file:///d:/sw/erp_pharma_hisoft/crm/cms_project/frontend/src/App.jsx) | Routing | Registered `/pharma/agent`, `/pharma/prompts`, and global `<PharmaAgentDrawer />`. |
+| [`PharmaDashboard.jsx`](file:///d:/sw/erp_pharma_hisoft/crm/cms_project/frontend/src/pages/PharmaDashboard.jsx) | Dashboard | Added Pharma AI Agent button and Copilot launchpad banner. |
+| [`HomePage.jsx`](file:///d:/sw/erp_pharma_hisoft/crm/cms_project/frontend/src/pages/HomePage.jsx) | Overview | Added Pharma Agent CRM launchpad card on the main dashboard. |
+| [`USER_GUIDE.md`](file:///d:/sw/erp_pharma_hisoft/crm/cms_project/USER_GUIDE.md) | Docs | Added Step 9 detailed operating guide for AI Copilot & Prompts Library. |
+
+---
+
+### 🧪 How to Test & Experience
+
+1. **Start the Backend**:
+   ```powershell
+   cd d:\sw\erp_pharma_hisoft\crm\cms_project\backend
+   php artisan serve
+   ```
+2. **Start the Frontend**:
+   ```powershell
+   cd d:\sw\erp_pharma_hisoft\crm\cms_project\frontend
+   npm run dev
+   ```
+3. Open `http://localhost:5173/pharma/agent` in your browser.
+4. Try clicking **"🎤 Parse Voice Note to DCR"** or **"🩺 Cardiology Pitch"**, or click **"Use Prompt"** on any card in the **Prompts Library** on the right!

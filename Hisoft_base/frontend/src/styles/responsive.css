@@ -1,0 +1,317 @@
+/* ==========================================================================
+   GLOBAL RESPONSIVE SYSTEM — Mobile (<=480/640), Tablet (<=768/1024),
+   Laptop (1025-1366), Desktop & Ultrawide (>=1440)
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root,
+.app-container {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Fluid container safety */
+.container,
+.his-container,
+.section-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── LARGE SCREENS / ULTRAWIDE (>= 1440px) ──────────────────────────────── */
+@media (min-width: 1440px) {
+  .container,
+  .his-container,
+  .section-container {
+    max-width: 1400px;
+  }
+}
+
+/* ── LAPTOP / SMALL DESKTOP (<= 1280px) ─────────────────────────────────── */
+@media (max-width: 1280px) {
+  :root {
+    --sidebar-width: 230px;
+  }
+
+  .ms-erp-header {
+    padding: 0 16px;
+  }
+}
+
+/* ── TABLET LANDSCAPE & SMALL LAPTOPS (<= 1024px) ───────────────────────── */
+@media (max-width: 1024px) {
+  section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  /* Dashboard / ERP Portal Layout */
+  .ms-erp-layout {
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: clip;
+    overflow-y: auto;
+  }
+
+  .ms-erp-sidebar {
+    position: fixed !important;
+    top: 60px;
+    left: 0;
+    bottom: 0;
+    z-index: 60;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .ms-erp-main,
+  .ms-erp-content {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: hidden;
+  }
+
+  /* Prevent fixed min-width panels from overflowing */
+  [style*="min-width: 4"],
+  [style*="min-width: 5"],
+  [style*="min-width: 6"],
+  [style*="minWidth"] {
+    min-width: 0 !important;
+  }
+
+  .his-footer-main-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+  }
+
+  /* Modals & Dialogs */
+  .his-modal,
+  .ms-erp-omnibar {
+    max-width: calc(100vw - 24px) !important;
+    max-height: 90dvh;
+    overflow-y: auto;
+  }
+}
+
+/* ── TABLET PORTRAIT (<= 768px) ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  section {
+    padding-top: 36px;
+    padding-bottom: 36px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Hero Mobile Spacing & Layout */
+  .ms-hero {
+    padding: 16px 16px 32px !important;
+    min-height: auto !important;
+  }
+
+  .ms-hero-container {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    gap: 20px !important;
+  }
+
+  .ms-hero-left,
+  .ms-hero-right {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .ms-hero-trust-row {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+
+  .ms-hero-pill-badge {
+    max-width: 100%;
+    white-space: normal !important;
+    font-size: 0.74rem !important;
+    padding: 5px 12px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .ms-hero-title {
+    margin-bottom: 12px !important;
+  }
+
+  .ms-hero-desc {
+    font-size: 0.94rem !important;
+    margin-bottom: 18px !important;
+  }
+
+  .ms-hero-actions {
+    flex-wrap: wrap;
+    gap: 10px !important;
+    margin-bottom: 18px !important;
+  }
+
+  .ms-hero-right {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    overflow: hidden !important;
+  }
+
+  /* Connected Business (EcosystemSection) Mobile Fix */
+  .eco-node-rail {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    overflow-x: visible !important;
+  }
+
+  .eco-node-rail > div:has(svg) {
+    display: none !important;
+  }
+
+  .eco-stage-card {
+    grid-template-columns: 1fr !important;
+    padding: 18px 16px !important;
+    gap: 20px !important;
+  }
+
+  h1 {
+    font-size: clamp(1.65rem, 5.5vw, 2.35rem);
+    line-height: 1.18;
+  }
+
+  h2 {
+    font-size: clamp(1.35rem, 4.2vw, 1.9rem);
+    line-height: 1.24;
+  }
+
+  /* Tables scroll horizontally inside their box instead of breaking layout */
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ms-erp-header {
+    padding: 0 12px;
+    height: 56px;
+  }
+
+  .ms-erp-noti-dropdown {
+    width: min(320px, calc(100vw - 24px));
+    right: -8px;
+  }
+
+  /* Ensure flex rows wrap gracefully */
+  .hero-actions,
+  .cta-buttons,
+  .his-cta-group {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+/* ── MOBILE (<= 640px) ──────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  section {
+    padding-top: 36px;
+    padding-bottom: 36px;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  /* Collapse multi-column grids inside dashboard & internal pages */
+  .ms-erp-content [style*="grid-template-columns"],
+  .premium-dark-page [style*="grid-template-columns"],
+  .app-container [style*="grid-template-columns: repeat(3"],
+  .app-container [style*="grid-template-columns: repeat(4"],
+  .app-container [style*="grid-template-columns: 1fr 1fr"],
+  .app-container [style*="grid-template-columns: 2fr 1fr"],
+  .app-container [style*="grid-template-columns: 1fr 2fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  .his-footer-main-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  .his-footer {
+    padding-bottom: 72px !important;
+  }
+
+  /* Floating WhatsApp & Copilot widgets tucked neatly on mobile */
+  .his-whatsapp-float,
+  .floating-whatsapp {
+    bottom: 14px !important;
+    left: 14px !important;
+    transform: scale(0.9);
+  }
+
+  .his-copilot-trigger,
+  .copilot-trigger {
+    bottom: 14px !important;
+    right: 14px !important;
+  }
+}
+
+/* ── SMALL MOBILE (<= 480px) ────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: clamp(1.5rem, 6.2vw, 1.95rem);
+  }
+
+  h2 {
+    font-size: clamp(1.25rem, 5vw, 1.6rem);
+  }
+
+  .ms-erp-header-left {
+    gap: 8px;
+  }
+
+  .ms-hero {
+    padding: 12px 14px 28px !important;
+  }
+
+  .ms-orbital-canvas {
+    width: 460px !important;
+    height: 460px !important;
+    max-width: none !important;
+    flex-shrink: 0 !important;
+    transform: scale(0.64) !important;
+    transform-origin: center center !important;
+    margin: -74px auto !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .ms-orbital-canvas {
+    transform: scale(0.56) !important;
+    margin: -92px auto !important;
+  }
+}
